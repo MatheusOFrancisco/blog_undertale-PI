@@ -345,7 +345,7 @@ footer {
     justify-content: space-between;
     align-items: center;
 
-    transition: 0.3s ease-in-out;
+    transition: 0.3s ease;
 
     div {
         width: 95%;

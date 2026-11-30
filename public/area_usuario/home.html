@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg" href="../assets/imgs/determinacao.svg">
 </head>
 
-<body onload="validarSessao(), verificar_resultado()">
+<body onload="validarSessao(), verificar_resultado(), capturar_curiosidade()">
     <section id="barra_lateral">
         <div id="cima">
             <nav>
@@ -70,29 +70,30 @@
             <div id="anuncio_principal">
                 <div class="cima">
                     <div class="titulo">
-                        <label for="">Ainda não realizou o Quiz?</label>
+                        <label id="txt_titulo">Ainda não realizou o Quiz?</label>
                     </div>
 
                     <div class="tag">
-                        <label for="">atenção!</label>
+                        <label>atenção!</label>
                     </div>
                 </div>
 
                 <div class="descricao">
-                    <label for="">Realize um Quiz de 30 perguntas e descruba qual tipo de alma mais combina com
+                    <label id="txt_descricao">Realize um Quiz de 30 perguntas e descruba qual tipo de alma mais combina
+                        com
                         você!</label>
                 </div>
 
-                <div class="container_button">
+                <div id="link_button" class="container_button">
                     <a href="quiz.html">
-                        <div>Descobrir mais →</div>
+                        <div id="txt_button">Descobrir mais →</div>
                     </a>
                 </div>
             </div>
 
             <div id="anuncios">
                 <div class="titulo">
-                    <label for="">EXPLORE O SUBSOLO</label>
+                    <label>EXPLORE O SUBSOLO</label>
                 </div>
 
                 <div class="container_anuncios">
@@ -102,11 +103,11 @@
                         </div>
 
                         <div class="titulo">
-                            <label for="">Quiz</label>
+                            <label>Quiz</label>
                         </div>
 
                         <div class="subtitulo">
-                            <label for="">Descubra sua alma!</label>
+                            <label>Descubra sua alma!</label>
                         </div>
                     </a>
 
@@ -116,11 +117,11 @@
                         </div>
 
                         <div class="titulo">
-                            <label for="">Dashboard</label>
+                            <label>Dashboard</label>
                         </div>
 
                         <div class="subtitulo">
-                            <label for="">Acompanhe sua jornada!</label>
+                            <label>Acompanhe sua jornada!</label>
                         </div>
                     </a>
 
@@ -130,41 +131,25 @@
                         </div>
 
                         <div class="titulo">
-                            <label for="">Fórum</label>
+                            <label>Fórum</label>
                         </div>
 
                         <div class="subtitulo">
-                            <label for="">Discuta suas ideias!</label>
+                            <label>Discuta suas ideias!</label>
                         </div>
                     </a>
                 </div>
             </div>
 
-            <div id="comentario">
-                <div>
-                    <div>
-                        <div>
+            <div id="curiosidade">
+                <div id="img_curiosidade">
 
-                        </div>
-
-                        <div>
-
-                        </div>
-                    </div>
-
-                    <div>
-                        <div>
-
-                        </div>
-
-                        <div>
-
-                        </div>
-                    </div>
                 </div>
 
-                <div>
-
+                <div class="caixa_resposta">
+                    <div>
+                        <label id="txt_curiosidade"></label>
+                    </div>
                 </div>
             </div>
         </main>
@@ -177,6 +162,53 @@
 <script src="../js/padroes_usuarios.js"></script>
 <script>
     nome_usuario.innerHTML = sessionStorage.NOME_USUARIO
+
+    if (sessionStorage.POSSUI_RESULTADO != "Não") {
+        txt_titulo.innerHTML = `Ainda não viu o resultado do seu Quiz?`
+        txt_button.innerHTML = `Ver Dashboard →`
+        txt_descricao.innerHTML = `Veja as informações do seu resultado detalhados em gráficos!`
+        link_button.innerHTML = `<a href="dashboard.html">
+                                <div id="txt_button">Descobrir mais →</div>
+                                </a>`
+    }
+
+    function capturar_curiosidade(res) {
+        fetch(`/curiosidades/curiosidade/1`, { method: "GET", headers: { "Content-Type": "application/json" } }).then(function (response) {
+            if (response.ok) {
+                response.json().then(function (resposta) {
+                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                    resposta.reverse();
+
+                    console.log(resposta)
+
+                    if (resposta[0].nome == "Toriel") {
+                        img_curiosidade.innerHTML = `<img src="../assets/imgs/toriel_rosto.svg">`
+                    } else if (resposta[0].nome == "Sans") {
+                        img_curiosidade.innerHTML = `<img src="../assets/imgs/sans_rosto.svg">`
+                    } else if (resposta[0].nome == "Papyrus") {
+                        img_curiosidade.innerHTML = `<img src="../assets/imgs/papyrus_rosto.svg">`
+                    } else if (resposta[0].nome == "Undyne") {
+                        img_curiosidade.innerHTML = `<img src="../assets/imgs/undyne_rosto.svg">`
+                    } else if (resposta[0].nome == "Alphys") {
+                        img_curiosidade.innerHTML = `<img src="../assets/imgs/alphys_rosto.svg">`
+                    } else if (resposta[0].nome == "Metatton") {
+                        img_curiosidade.innerHTML = `<img src="../assets/imgs/metatton_rosto.svg">`
+                    } else if (resposta[0].nome == "Asgore") {
+                        img_curiosidade.innerHTML = `<img src="../assets/imgs/asgore_rosto.svg">`
+                    } else {
+                        img_curiosidade.innerHTML = `<img src="../assets/imgs/asriel_rosto.svg">`
+                    }
+
+                    txt_curiosidade.innerHTML = resposta[0].curiosidade
+                });
+            } else {
+                console.error('Nenhum dado encontrado ou erro na API');
+            }
+        })
+            .catch(function (error) {
+                console.error(`Erro na obtenção das posições: ${error.message}`);
+            });
+    }
 </script>
 
 </html>

@@ -8,9 +8,10 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="icon" type="image/svg" href="../assets/imgs/determinacao.svg">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
-<body onload="validarSessao(), verificar_resultado()">
+<body onload="validarSessao(), verificar_resultado(), validar_dash()">
     <section id="barra_lateral">
         <div id="cima">
             <nav>
@@ -64,7 +65,7 @@
                     </div>
 
                     <div>
-                        <label class="principal" id="alma_kpi">DETERMINAÇÃO</label>
+                        <label class="principal" id="alma_kpi"></label>
                     </div>
 
                     <div>
@@ -74,11 +75,11 @@
 
                 <div class="kpi">
                     <div>
-                        <label class="titulo_kpi">YYYY é o</label>
+                        <label class="titulo_kpi"><span id="nomep_kpiM"></span> é o</label>
                     </div>
 
                     <div>
-                        <label class="principal" id="posi_personagem"><span>XX</span> / 48</label>
+                        <label class="principal" id="posi_personagem"><span id="posicao"></span> / 08</label>
                     </div>
 
                     <div>
@@ -88,11 +89,11 @@
 
                 <div class="kpi">
                     <div class="titulo_kpi">
-                        <label>Fãs de YYYY vibram com</label>
+                        <label>Fãs de <span id="nomeP_kpiR"></span> vibram com</label>
                     </div>
 
                     <div class="principal" id="almaP_kpi">
-                        <label>JUSTIÇA</label>
+                        <label id="almaPersonagem"></label>
                     </div>
 
                     <div class="subtitulo_kpi">
@@ -104,29 +105,457 @@
             <div id="container_graficos">
                 <div class="container_rankings">
                     <div class="ranking">
-
+                        <div>
+                            <canvas id="ranking_alma"></canvas>
+                        </div>
                     </div>
 
                     <div class="ranking">
-
+                        <div>
+                            <canvas id="ranking_personagem"></canvas>
+                        </div>
                     </div>
                 </div>
 
                 <div class="container_pizza">
                     <div id="pizza">
-
+                        <canvas id="pizza_alma"></canvas>
                     </div>
                 </div>
             </div>
         </main>
     </section>
 
+    <dialog id="alerta_quiz">
+        <div class="container_principal">
+            <div class="tag">
+                <label>ÁREA BLOQUEADA</label>
+            </div>
+
+            <div class="container_img">
+                <img src="../assets/imgs/save_amarelo.svg" alt="">
+            </div>
+
+            <div class="titulo">
+                <label>Ei, Humano!</label>
+            </div>
+
+            <div class="subtitulo">
+                <label>Parece que você ainda não descobriu qual alma representa sua essência.</label>
+            </div>
+
+            <div class="descricao">
+                <label>
+                    <span>Acesso à Dashboard indisponível</span><br>
+                    Responda às perguntas do quiz para desbloquear sua dashboard e descobrir mais sobre sua
+                    personalidade.
+                </label>
+            </div>
+
+            <a href="quiz.html" class="button_quiz">
+                <label>Descobrir mais!</label>
+            </a>
+
+            <a href="home.html" class="button_home">
+                <label>Voltar</label>
+            </a>
+        </div>
+    </dialog>
 
 </body>
 
 <script src="../js/sessao.js"></script>
 <script src="../js/padroes_usuarios.js"></script>
 <script>
+
+    let dicionario_infos = {}
+    let dicionario_posis = {}
+    let dicionario_almas = {
+        Determinação: 0,
+        Bravura: 0,
+        Justiça: 0,
+        Paciência: 0,
+        Bondade: 0,
+        Perseverança: 0,
+        Integridade: 0,
+    }
+
+    function plotar_graficos() {
+        nomep_kpiM.innerHTML = dicionario_infos.nome
+        nomeP_kpiR.innerHTML = dicionario_infos.nome
+
+        let almaKPI = document.getElementById('alma_kpi')
+        let posicao = document.getElementById('posicao')
+        let alma_personagem = document.getElementById('almaPersonagem')
+
+        // DET, BRA, JUS, PAC, BON, PER, INT
+
+        if (dicionario_infos.nome_alma == "Determinação") {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "red"
+        } else if (dicionario_infos.nome_alma == "Bravura") {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "orange"
+        } else if (dicionario_infos.nome_alma == "Justiça") {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "yellow"
+        } else if (dicionario_infos.nome_alma == "Paciência") {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "cyan"
+        } else if (dicionario_infos.nome_alma == "Bondade") {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "green"
+        } else if (dicionario_infos.nome_alma == "Perseverança") {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "purple"
+        } else {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "blue"
+        }
+
+        if (dicionario_posis[`${dicionario_infos.nome}`][1] == "Determinação") {
+            alma_personagem.innerHTML = dicionario_posis[`${dicionario_infos.nome}`][1]
+            alma_personagem.style.color = "red"
+        } else if (dicionario_posis[`${dicionario_infos.nome}`][1] == "Bravura") {
+            alma_personagem.innerHTML = dicionario_posis[`${dicionario_infos.nome}`][1]
+            alma_personagem.style.color = "orange"
+        } else if (dicionario_posis[`${dicionario_infos.nome}`][1] == "Justiça") {
+            alma_personagem.innerHTML = dicionario_posis[`${dicionario_infos.nome}`][1]
+            alma_personagem.style.color = "yellow"
+        } else if (dicionario_posis[`${dicionario_infos.nome}`][1] == "Paciência") {
+            alma_personagem.innerHTML = dicionario_posis[`${dicionario_infos.nome}`][1]
+            alma_personagem.style.color = "cyan"
+        } else if (dicionario_posis[`${dicionario_infos.nome}`][1] == "Bondade") {
+            alma_personagem.innerHTML = dicionario_posis[`${dicionario_infos.nome}`][1]
+            alma_personagem.style.color = "green"
+        } else if (dicionario_posis[`${dicionario_infos.nome}`][1] == "Perseverança") {
+            alma_personagem.innerHTML = dicionario_posis[`${dicionario_infos.nome}`][1]
+            alma_personagem.style.color = "purple"
+        } else {
+            alma_personagem.innerHTML = dicionario_posis[`${dicionario_infos.nome}`][1]
+            alma_personagem.style.color = "blue"
+        }
+
+        let data_almas = {
+            "Determinação": dicionario_infos.determinacao,
+            "Bravura": dicionario_infos.bravura,
+            "Justiça": dicionario_infos.justica,
+            "Paciência": dicionario_infos.paciencia,
+            "Bondade": dicionario_infos.bondade,
+            "Perseverança": dicionario_infos.perseveranca,
+            "Integridade": dicionario_infos.integridade
+        }
+
+        let cores = {
+            "Determinação": "#700000",
+            "Bravura": "#8f4c00",
+            "Justiça": "#757100",
+            "Paciência": "#008585",
+            "Bondade": "#005c0b",
+            "Perseverança": "#480e48",
+            "Integridade": "#00007a"
+        }
+
+        if (dicionario_infos.nome_alma == "Determinação") {
+            cores.Determinação = "red"
+        } else if (dicionario_infos.nome_alma == "Bravura") {
+            cores.Bravura = "orange"
+        } else if (dicionario_infos.nome_alma == "Justiça") {
+            cores.Justiça = "yellow"
+        } else if (dicionario_infos.nome_alma == "Paciência") {
+            cores.Paciência = "cyan"
+        } else if (dicionario_infos.nome_alma == "Bondade") {
+            cores.Bondade = "green"
+        } else if (dicionario_infos.nome_alma == "Perseverança") {
+            cores.Perseverança = "purple"
+        } else {
+            cores.Integridade = "blue"
+        }
+
+        let ranking = Object.entries(data_almas);
+        ranking.sort((a, b) => b[1] - a[1]);
+
+        var rankingAlma = new Chart(
+            document.getElementById("ranking_alma").getContext("2d"),
+            {
+                type: "bar",
+                data: {
+                    labels: ranking.map(alma => alma[0]),
+                    datasets: [
+                        {
+                            backgroundColor: ranking.map(alma => {
+                                cores;
+
+                                return cores[alma[0]];
+                            }),
+                            data: ranking.map(alma => alma[1]),
+                        },
+                    ],
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: `Quantidade de alternativas escolhidas no ultimo quiz:`,
+                            padding: { bottom: 10 },
+                            color: "#fffafa",
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                            },
+                        },
+                        y: {
+                            min: 0,
+                            title: {
+                                display: true,
+                                text: "Quantidade respostas",
+                            },
+                        },
+                    },
+
+                    responsive: true,
+                    maintainAspectRatio: false
+                },
+            },
+        );
+
+        let data_posi = {
+            Toriel: dicionario_posis.Toriel[0],
+            Sans: dicionario_posis.Sans[0],
+            Papyrus: dicionario_posis.Papyrus[0],
+            Undyne: dicionario_posis.Undyne[0],
+            Alphys: dicionario_posis.Alphys[0],
+            Mettaton: dicionario_posis.Mettaton[0],
+            Asgore: dicionario_posis.Asgore[0],
+            Asriel: dicionario_posis.Asriel[0]
+        }
+
+        ranking = Object.entries(data_posi);
+        ranking.sort((a, b) => b[1] - a[1]);
+
+        posicao.innerHTML = `0${(1 + (ranking.map(posi => posi[0]).indexOf(dicionario_infos.nome)))}`
+
+        let listaBackgrounds = ["#005c0b", "#005c0b", "#757100", "#757100", "#8f4c00", "#8f4c00", "#700000", "#700000"]
+
+        if ((8 - (ranking.map(posi => posi[0]).indexOf(dicionario_infos.nome))) == 1) {
+            posicao.style.color = "red"
+            listaBackgrounds[7] = "red"
+        } else if ((8 - (ranking.map(posi => posi[0]).indexOf(dicionario_infos.nome))) == 2) {
+            posicao.style.color = "red"
+            listaBackgrounds[6] = "red"
+        } else if ((8 - (ranking.map(posi => posi[0]).indexOf(dicionario_infos.nome))) == 3) {
+            posicao.style.color = "orange"
+            listaBackgrounds[5] = "orange"
+        } else if ((8 - (ranking.map(posi => posi[0]).indexOf(dicionario_infos.nome))) == 4) {
+            posicao.style.color = "orange"
+            listaBackgrounds[4] = "orange"
+        } else if ((8 - (ranking.map(posi => posi[0]).indexOf(dicionario_infos.nome))) == 5) {
+            posicao.style.color = "yellow"
+            listaBackgrounds[3] = "yellow"
+        } else if ((8 - (ranking.map(posi => posi[0]).indexOf(dicionario_infos.nome))) == 6) {
+            posicao.style.color = "yellow"
+            listaBackgrounds[2] = "yellow"
+        } else if ((8 - (ranking.map(posi => posi[0]).indexOf(dicionario_infos.nome))) == 7) {
+            posicao.style.color = "green"
+            listaBackgrounds[1] = "green"
+        } else {
+            posicao.style.color = "green"
+            listaBackgrounds[0] = "green"
+        }
+
+        if (dicionario_infos.nome_alma == "Determinação") {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "red"
+        } else if (dicionario_infos.nome_alma == "Bravura") {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "orange"
+        } else if (dicionario_infos.nome_alma == "Justiça") {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "yellow"
+        } else if (dicionario_infos.nome_alma == "Paciência") {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "cyan"
+        } else if (dicionario_infos.nome_alma == "Bondade") {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "green"
+        } else if (dicionario_infos.nome_alma == "Perceverança") {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "purple"
+        } else {
+            almaKPI.innerHTML = dicionario_infos.nome_alma
+            almaKPI.style.color = "blue"
+        }
+
+        var rankingPosi = new Chart(
+            document.getElementById("ranking_personagem").getContext("2d"),
+            {
+                type: "bar",
+                data: {
+                    labels: ranking.map(posi => posi[0]),
+                    datasets: [
+                        {
+                            backgroundColor: listaBackgrounds,
+                            data: ranking.map(posi => posi[1]),
+                        },
+                    ],
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: `Popularidade dos personagens entre os usuários:`,
+                            padding: { bottom: 10 },
+                            color: "#fffafa",
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                            },
+                        },
+                        y: {
+                            min: 0,
+                            title: {
+                                display: true,
+                                text: "Quantidade respostas",
+                            },
+                        },
+                    },
+
+                    responsive: true,
+                    maintainAspectRatio: false
+                },
+            },
+        );
+
+        var rankingPosi = new Chart(
+            document.getElementById("pizza_alma").getContext("2d"),
+            {
+                type: "pie",
+                data: {
+                    labels: [
+                        "Determinação",
+                        "Bravura",
+                        "Justiça",
+                        "Paciência",
+                        "Bondade",
+                        "Perseverança",
+                        "Integridade"
+                    ],
+                    datasets: [
+                        {
+                            backgroundColor: ["red", "orange", "yellow", "cyan", "green", "purple", "blue"],
+                            data: [
+                                dicionario_almas.Determinação,
+                                dicionario_almas.Bravura,
+                                dicionario_almas.Justiça,
+                                dicionario_almas.Paciência,
+                                dicionario_almas.Bondade,
+                                dicionario_almas.Perseverança,
+                                dicionario_almas.Integridade,
+                            ],
+                        },
+                    ],
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        title: {
+                            display: true,
+                            text: `Frequência de valores pessoais entre admiradores de ${dicionario_infos.nome}`,
+                            padding: { bottom: 50 },
+                            color: "#fffafa",
+                        }
+                    },
+
+                    responsive: true,
+                    maintainAspectRatio: false
+                },
+            },
+        );
+    }
+
+    function capturar_almas_personagem() {
+        fetch(`/infos/alma/${dicionario_infos.nome}`, { method: "GET", headers: { "Content-Type": "application/json" } }).then(function (response) {
+            if (response.ok) {
+                response.json().then(function (resposta) {
+                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                    resposta.reverse();
+
+                    console.log(resposta)
+
+                    for (let x = 0; x < resposta.length; x++) {
+                        dicionario_almas[`${JSON.parse(JSON.stringify(resposta[x].alma))}`] = JSON.parse(JSON.stringify(resposta[x].quantidade))
+                    }
+
+                    plotar_graficos()
+                });
+            } else {
+                console.error('Nenhum dado encontrado ou erro na API');
+            }
+        })
+            .catch(function (error) {
+                console.error(`Erro na obtenção das posições: ${error.message}`);
+            });
+    }
+
+    function capturar_posicao() {
+        fetch(`/infos/posi/${sessionStorage.POSSUI_RESULTADO}`, { method: "GET", headers: { "Content-Type": "application/json" } }).then(function (response) {
+            if (response.ok) {
+                response.json().then(function (resposta) {
+                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                    resposta.reverse();
+
+                    for (let x = 0; x < 8; x++) {
+                        dicionario_posis[`${JSON.parse(JSON.stringify(resposta[x].personagem))}`] = [JSON.parse(JSON.stringify(resposta[x].contador)), JSON.parse(JSON.stringify(resposta[x].alma_mais_comum))]
+                    }
+
+                    capturar_almas_personagem()
+                });
+            } else {
+                console.error('Nenhum dado encontrado ou erro na API');
+            }
+        })
+            .catch(function (error) {
+                console.error(`Erro na obtenção das posições: ${error.message}`);
+            });
+    }
+
+    function validar_dash() {
+        if (sessionStorage.POSSUI_RESULTADO == "Não") {
+            alerta_quiz.showModal()
+        } else {
+            fetch(`/infos/info/${sessionStorage.POSSUI_RESULTADO}`, { method: "GET", headers: { "Content-Type": "application/json" } }).then(function (response) {
+                if (response.ok) {
+                    response.json().then(function (resposta) {
+                        console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                        resposta.reverse();
+                        dicionario_infos = JSON.parse(JSON.stringify(resposta[0]))
+                    });
+
+                    capturar_posicao()
+                } else {
+                    console.error('Nenhum dado encontrado ou erro na API');
+                }
+            })
+                .catch(function (error) {
+                    console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+                });
+        }
+    }
+
 </script>
 
 </html>

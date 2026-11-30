@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg" href="../assets/imgs/determinacao.svg">
 </head>
 
-<body onload="validarSessao(), verificar_resultado()">
+<body onload="validarSessao(), escolher_imagem(), buscar_frequente(), buscar_comentarios()">
     <section id="barra_lateral">
         <div id="cima">
             <nav>
@@ -56,15 +56,405 @@
             <div id="locate">
                 <label>PAPO DO SUBSOLO / FÓRUM</label>
             </div>
+
+            <div class="container_publicacao">
+                <div class="container_comentario">
+                    <div id="img_comentario">
+                        <img src="" alt="">
+                    </div>
+
+                    <div class="container_digitacao">
+                        <div id="comentario" onclick="limpar_texto()" oninput="contar_caracteres()"
+                            contenteditable="true">
+                            Digite o que deseja comentar!
+                        </div>
+
+                        <div class="container_button">
+                            <label>
+                                <span id="contador_caractere">0</span> / 250
+                            </label>
+
+                            <a onclick="publicar()">
+                                <label>Publicar</label>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container_opcoes">
+                    <a id="button_recente" class="ativo" onclick="mudar_busca('recente')"><label>Recentes</label></a>
+
+                    <a id="button_antigo" onclick="mudar_busca('antigo')"><label>Mais antigos</label></a>
+
+                    <a id="button_usuario" onclick="mudar_busca('usuario')"><label>Meus comentarios</label></a>
+                </div>
+            </div>
+
+            <div class="container_visualizacao">
+                <div id="lista_cometarios">
+
+                </div>
+
+                <div class="container_personagem">
+                    <div id="img_comentado">
+                        
+                    </div>
+
+                    <div class="nome_personagem">
+                        <label id="txt_comentado"></label>
+                    </div>
+                </div>
+            </div>
         </main>
     </section>
-
-
 </body>
 
 <script src="../js/sessao.js"></script>
 <script src="../js/padroes_usuarios.js"></script>
 <script>
+    let recente = true
+    let usuario = false
+    let antigo = false
+
+    let imagem_usuario = ''
+
+    function escolher_imagem() {
+        let numero = (Math.random() * 7).toFixed(0)
+
+        if (numero == 0) {
+            imagem_usuario = '../assets/imgs/toriel_rosto.svg'
+        } else if (numero == 1) {
+            imagem_usuario = '../assets/imgs/sans_rosto.svg'
+        } else if (numero == 2) {
+            imagem_usuario = '../assets/imgs/papyrus_rosto.svg'
+        } else if (numero == 3) {
+            imagem_usuario = '../assets/imgs/undyne_rosto.svg'
+        } else if (numero == 4) {
+            imagem_usuario = '../assets/imgs/alphys_rosto.svg'
+        } else if (numero == 5) {
+            imagem_usuario = '../assets/imgs/mettaton_rosto.svg'
+        } else if (numero == 6) {
+            imagem_usuario = '../assets/imgs/asgore_rosto.svg'
+        } else {
+            imagem_usuario = '../assets/imgs/asriel_rosto.svg'
+        }
+
+        img_comentario.innerHTML = `<img src="${imagem_usuario}" alt="">`
+    }
+
+    function escolher_outros() {
+        let numero = (Math.random() * 7).toFixed(0)
+
+        if (numero == 0) {
+            return ('../assets/imgs/toriel_rosto.svg')
+        } else if (numero == 1) {
+            return ('../assets/imgs/sans_rosto.svg')
+        } else if (numero == 2) {
+            return ('../assets/imgs/papyrus_rosto.svg')
+        } else if (numero == 3) {
+            return ('../assets/imgs/undyne_rosto.svg')
+        } else if (numero == 4) {
+            return ('../assets/imgs/alphys_rosto.svg')
+        } else if (numero == 5) {
+            return ('../assets/imgs/mettaton_rosto.svg')
+        } else if (numero == 6) {
+            return ('../assets/imgs/asgore_rosto.svg')
+        } else {
+            return ('../assets/imgs/asriel_rosto.svg')
+        }
+    }
+
+    function mudar_busca(tipo_busca) {
+        if (tipo_busca == "recente") {
+            recente = true
+            usuario = false
+            antigo = false
+
+            button_recente.className = "ativo"
+            button_usuario.className = ""
+            button_antigo.className = ""
+
+            buscar_comentarios()
+        } else if (tipo_busca == "usuario") {
+            recente = false
+            usuario = true
+            antigo = false
+
+            button_recente.className = ""
+            button_usuario.className = "ativo"
+            button_antigo.className = ""
+
+            buscar_comentarios()
+        } else {
+            recente = false
+            usuario = false
+            antigo = true
+
+            button_recente.className = ""
+            button_usuario.className = ""
+            button_antigo.className = "ativo"
+
+            buscar_comentarios()
+        }
+    }
+
+    function limpar_texto() {
+        if (comentario.innerText == "Digite o que deseja comentar!" || comentario.innerText == "É necessário escrever algo para poder publicar!") {
+            comentario.innerHTML = ''
+            comentario.style.color = '#fffafa'
+        }
+    }
+
+    function contar_caracteres() {
+        let texto = comentario.innerText
+
+        let contador = 0
+
+        if (texto.length > 250) {
+            contador_caractere.style.color = 'red'
+            comentario.innerHTML = texto.slice(0, 250 - texto.length)
+            contador = texto.slice(0, 250 - texto.length).length
+        } else {
+            contador_caractere.style.color = '#8389a0'
+            contador = texto.length
+        }
+
+        contador_caractere.innerHTML = contador
+    }
+
+    function publicar() {
+        let texto = comentario.innerText
+
+        if (texto.length == 0) {
+            comentario.innerHTML = 'É necessário escrever algo para poder publicar!'
+            comentario.style.color = 'red'
+        } else {
+            comentario.innerHTML = 'Digite o que deseja comentar!'
+
+            fetch("/comentarios/publicarComentario", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    idServer: sessionStorage.ID_USUARIO,
+                    comentarioServer: texto,
+                }),
+            })
+                .then(function (resposta) {
+                    console.log("resposta: ", resposta);
+
+                    buscar_comentarios()
+
+                    if (resposta.ok) {
+                        console.log('enviado com sucesso!')
+                    } else {
+                        throw console.log('deu ruim ae');
+                    }
+                })
+                .catch(function (resposta) {
+                    console.log(`#ERRO: ${resposta}`);
+                });
+        }
+    }
+
+    function buscar_comentarios() {
+        let mensagem = ''
+
+        if (recente) {
+            fetch(`/comentarios/comentarioRecente/1`, { method: "GET", headers: { "Content-Type": "application/json" } }).then(function (response) {
+                if (response.ok) {
+                    response.json().then(function (resposta) {
+                        for (let i = resposta.length - 1; i >= 0; i--) {
+                            if (resposta[i].pk_usuario == sessionStorage.ID_USUARIO) {
+                                mensagem += `
+                                    <div class="comentario">
+                                        <div class="infos">
+                                            <label style="color: yellow;">${resposta[i].nome}</label>
+
+                                            <label>${resposta[i].dt_postagem}</label>
+                                        </div>
+
+                                        <div class="coment">
+                                            <div class="img_comentario">
+                                                <img src="${imagem_usuario}" alt="">
+                                            </div>
+
+                                            <div class="txt_comentario">
+                                                <label>${resposta[i].comentario}</label>
+                                            </div>
+                                        </div>
+                                    </div>`
+                            } else {
+                                mensagem += `
+                                    <div class="comentario">
+                                        <div class="infos">
+                                            <label>${resposta[i].nome}</label>
+
+                                            <label>${resposta[i].dt_postagem}</label>
+                                        </div>
+
+                                        <div class="coment">
+                                            <div class="img_comentario">
+                                                <img src="${escolher_outros()}" alt="">
+                                            </div>
+
+                                            <div class="txt_comentario">
+                                                <label>${resposta[i].comentario}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `
+                            }
+                        }
+
+                        lista_cometarios.innerHTML = mensagem
+                    });
+                } else {
+                    console.log(error)
+                    console.error('Nenhum dado encontrado ou erro na API');
+                }
+            })
+                .catch(function (error) {
+                    console.error(`Erro na obtenção das posições: ${error.message}`);
+                });
+        } else if (usuario) {
+            fetch("/comentarios/buscarComentarioUsuario", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    idServer: sessionStorage.ID_USUARIO,
+                }),
+            })
+                .then(function (resposta) {
+                    console.log("resposta: ", resposta);
+
+                    if (resposta.ok) {
+                        resposta.json().then(function (resposta) {
+                            for (let i = resposta.length - 1; i >= 0; i--) {
+                                mensagem += `
+                                    <div class="comentario">
+                                        <div class="infos">
+                                            <label style="color: #ffff00">${resposta[i].nome}</label>
+
+                                            <label>${resposta[i].dt_postagem}</label>
+                                        </div>
+
+                                        <div class="coment">
+                                            <div class="img_comentario">
+                                                <img src="${imagem_usuario}" alt="">
+                                            </div>
+
+                                            <div class="txt_comentario">
+                                                <label>${resposta[i].comentario}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    `
+                            }
+
+                            lista_cometarios.innerHTML = mensagem
+                        });
+                    } else {
+                        throw console.log('deu ruim ae');
+                    }
+                })
+                .catch(function (resposta) {
+                    console.log(`#ERRO: ${resposta}`);
+                });
+        } else {
+            fetch(`/comentarios/comentarioAntigo/1`, { method: "GET", headers: { "Content-Type": "application/json" } }).then(function (response) {
+                if (response.ok) {
+                    response.json().then(function (resposta) {
+                        for (let i = 0; i < resposta.length; i++) {
+                            if (resposta[i].pk_usuario == sessionStorage.ID_USUARIO) {
+                                mensagem += `
+                                    <div class="comentario">
+                                        <div class="infos">
+                                            <label style="color: #ffff00;">${resposta[i].nome}</label>
+
+                                            <label>${resposta[i].dt_postagem}</label>
+                                        </div>
+
+                                        <div class="coment">
+                                            <div class="img_comentario">
+                                                <img src="${imagem_usuario}" alt="">
+                                            </div>
+
+                                            <div class="txt_comentario">
+                                                <label>${resposta[i].comentario}</label>
+                                            </div>
+                                        </div>
+                                    </div>`
+                            } else {
+                                mensagem += `
+                                    <div class="comentario">
+                                        <div class="infos">
+                                            <label>${resposta[i].nome}</label>
+
+                                            <label>${resposta[i].dt_postagem}</label>
+                                        </div>
+
+                                        <div class="coment">
+                                            <div class="img_comentario">
+                                                <img src="${escolher_outros()}" alt="">
+                                            </div>
+
+                                            <div class="txt_comentario">
+                                                <label>${resposta[i].comentario}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `
+                            }
+                        }
+
+                        lista_cometarios.innerHTML = mensagem
+                    });
+                } else {
+                    console.error('Nenhum dado encontrado ou erro na API');
+                }
+            })
+                .catch(function (error) {
+                    console.error(`Erro na obtenção das posições: ${error.message}`);
+                });
+        }
+    }
+
+    function buscar_frequente() {
+        fetch(`/comentarios/comentarioFrequente/1`, { method: "GET", headers: { "Content-Type": "application/json" } }).then(function (response) {
+            if (response.ok) {
+                response.json().then(function (resposta) {
+                    if (resposta[0].personagem == "Toriel") {
+                        img_comentado.innerHTML = `<img src="../assets/imgs/toriel.svg" alt="">`
+                    } else if (resposta[0].personagem == "Sans") {
+                        img_comentado.innerHTML = `<img src="../assets/imgs/sans.svg" alt="">`
+                    } else if (resposta[0].personagem == "Papyrus") {
+                        img_comentado.innerHTML = `<img src="../assets/imgs/papyrus.svg" alt="">`
+                    } else if (resposta[0].personagem == "Undyne") {
+                        img_comentado.innerHTML = `<img src="../assets/imgs/undyne.svg" alt="">`
+                    } else if (resposta[0].personagem == "Alphys") {
+                        img_comentado.innerHTML = `<img src="../assets/imgs/alphys.svg" alt="">`
+                    } else if (resposta[0].personagem == "Mettaton") {
+                        img_comentado.innerHTML = `<img src="../assets/imgs/metatton.svg" alt="">`
+                    } else if (resposta[0].personagem == "Asgore") {
+                        img_comentado.innerHTML = `<img src="../assets/imgs/asgoredreemurr.svg" alt="">`
+                    } else {
+                        img_comentado.innerHTML = `<img src="../assets/imgs/asrieldreemurr.svg" alt="">`
+                    }
+
+                    txt_comentado.innerHTML = resposta[0].personagem
+                });
+            } else {
+                console.error('Nenhum dado encontrado ou erro na API');
+            }
+        })
+            .catch(function (error) {
+                console.error(`Erro na obtenção das posições: ${error.message}`);
+            });
+    }
 </script>
 
 </html>

@@ -94,7 +94,7 @@ main {
                 display: flex;
                 align-items: center;
                 justify-content: center;
-
+                
                 div {
                     text-align: center;
                 }
@@ -104,7 +104,7 @@ main {
         transition: 0.3s ease;
     }
 
-    #anuncio_principal:hover{
+    #anuncio_principal:hover {
         transform: translateY(-0.5rem);
     }
 
@@ -142,22 +142,22 @@ main {
 
                 text-decoration: none;
 
-                label{
+                label {
                     cursor: pointer;
                 }
 
-                .img{
-                    img{
+                .img {
+                    img {
                         height: 2rem;
                     }
                 }
 
-                .titulo{
+                .titulo {
                     height: fit-content;
                     font-size: 2rem;
                 }
 
-                .subtitulo{
+                .subtitulo {
                     font-size: 1.5rem;
                     color: #9ea9da;
                 }
@@ -165,15 +165,61 @@ main {
                 transition: 0.3s ease;
             }
 
-            .anuncio:hover{
-            transform: translateY(-0.5rem);
-        }
+            .anuncio:hover {
+                transform: translateY(-0.5rem);
+            }
         }
     }
 
-    #comentario {
+    #curiosidade {
         background-color: #0f1638;
         border-radius: 1rem;
         height: 17vh;
+
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+
+        #img_curiosidade {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            height: 6rem;
+            width: 6rem;
+
+            background-color: #0b0c10;
+            outline: solid #fffafa 0.3rem;
+            outline-offset: -0.3rem;
+
+            img {
+                max-width: 80%;
+                max-height: 80%;
+            }
+        }
+
+        .caixa_resposta {
+            height: 6rem;
+            width: 70rem;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background-color: #0b0c10;
+            outline: solid #fffafa 0.3rem;
+            outline-offset: -0.3rem;
+
+            div {
+                width: 90%;
+
+                label {
+                    color: #fffafa;
+                    font-size: 1.5rem;
+
+                    text-align: justify;
+                }
+            }
+        }
     }
 }

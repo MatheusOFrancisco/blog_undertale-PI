@@ -729,8 +729,6 @@
             }
         }
 
-        alert(sessionStorage.POSSUI_RESULTADO)
-
         if (sessionStorage.POSSUI_RESULTADO == "Não") {
             fetch("/respostas/cadastrarResposta", {
                 method: "POST",

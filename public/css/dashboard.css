@@ -82,6 +82,21 @@ main {
                 outline-offset: -0.2rem;
 
                 border-radius: 0.5rem;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                div {
+                    width: 95%;
+                    height: 90%;
+
+                    transform: translateY(1rem);
+
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                }
             }
         }
 
@@ -99,7 +114,127 @@ main {
 
             border-radius: 0.5rem;
 
-            #pizza {}
+            #pizza {
+                height: 85%;
+                width: 70%;
+            }
         }
     }
+}
+
+#alerta_quiz {
+    .container_principal {
+        height: 70vh;
+        width: 70vw;
+
+        position: fixed;
+        inset: 0;
+        margin: auto;
+
+        outline: 0.2rem solid #304091;
+        outline-offset: -0.2rem;
+
+        border-radius: 0.5rem;
+
+        background-color: #0b0c10;
+
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        flex-direction: column;
+
+        .tag {
+            width: fit-content;
+
+            margin-left: 2.5%;
+
+            font-size: 1.25rem;
+            background-color: #1d153a;
+
+            border: 0.2rem solid #b68df2;
+            border-radius: 10px;
+
+            color: #b68df2;
+
+            label {
+                margin-right: 0.2rem;
+                margin-left: 0.2rem;
+            }
+        }
+
+        .container_img {
+            img {
+                height: 4rem;
+            }
+        }
+
+        .titulo {
+            color: #fffafa;
+            font-weight: bold;
+            font-size: 2rem;
+        }
+
+        .subtitulo {
+            color: #9ea9da;
+        }
+
+        .descricao {
+            height: 12vh;
+            width: 95%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: #9ea9da;
+
+            background-color: #0f1638;
+
+            border-radius: 0.5rem;
+
+            label {
+                span {
+                    color: #fffafa;
+                    font-size: 1.5rem;
+                    font-weight: bold;
+                }
+            }
+        }
+
+        a {
+            height: 8vh;
+            width: 95%;
+
+            color: #fffafa;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 0.5rem;
+
+            transition: 0.3s ease;
+        }
+
+        .button_quiz {
+            background-color: #304091;
+        }
+
+        .button_home {
+            outline: solid 0.2rem #304091;
+            outline-offset: -0.2rem;
+        }
+
+        a:hover {
+            transform: translateY(-0.3rem);
+        }
+    }
+}
+
+#alerta_quiz::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
 }

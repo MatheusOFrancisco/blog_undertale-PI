@@ -13,7 +13,7 @@
 <body>
   <section id="ativador_header">
     <header id="header" class="header_institucional">
-      <div style="width: 28rem;" class="container_principal">
+      <div style="width: 21rem;" class="container_principal">
         <a id="alma_header" onclick="trocar_alma()">
           <img src="assets/imgs/determinacao.svg" alt="determinação">
         </a>
@@ -21,7 +21,6 @@
         <nav class="lista_texto">
           <a href="#menu">Menu</a>
           <a href="#container_gameplay">História</a>
-          <a href="#discussoes">Discussões</a>
           <a href="personagens.html">Personagens</a>
         </nav>
       </div>
@@ -107,12 +106,12 @@
 
       <div id="container_texto">
         <div id="titulo">
-          Bem-vindo ao Subterrâneo!
+          Bem-vindo ao Subsolo!
         </div>
         <div id="subtitulo">
           Clique na tela para navegar pelo mundo!
           <br>
-          Use as teclas "a" ou "b" para andar.
+          Use as teclas "A" ou "D" para andar.
         </div>
       </div>
 
@@ -156,7 +155,7 @@
                   <div class="container_background"><img src="assets/imgs/grade_battle_esquerda.svg"></div>
 
                   <div>
-                    <a onclick="mudar_msg('Este sempre será o monstro que está interagindo com você.')"
+                    <a onclick="mudar_msg(`Esse sempre será o <span>MONSTRO</span> que está interagindo com você.`)"
                       id="monstro"><img src="assets/imgs/flowey.svg"></a>
                     <div id="fala_monstro">
                       <div id="fala_atual">Clique em que deseja saber mais!</div>
@@ -168,14 +167,14 @@
 
                 <div id="area_player">
                   <div id="container_descricao">
-                    <a onclick="mudar_msg('Este sempre será o monstro que está interagindo com você')"><img
+                    <a onclick="mudar_msg(`Essa é a sua <span>ALMA</span>, o que te mantem vivo. Vermelho mostra que você tem muita <span style='color: red;'>DETERMINAÇÃO</span>.`)"><img
                         src="assets/imgs/determinacao.svg"></a>
                   </div>
 
                   <div id="container_informacoes">
-                    <a onclick="mudar_msg(a)" id="nome">Frisk</a>
-                    <a onclick="mudar_msg(a)" id="love">LV 1</a>
-                    <a onclick="mudar_msg(a)" id="hp">
+                    <a onclick="mudar_msg(`Esse é o seu <span>NOME</span> bobinho!`)" id="nome">Frisk</a>
+                    <a onclick="mudar_msg(`Esse é o seu <span style='color: red'>LOVE</span>, o que significa? Ora... <span style='color: red'>AMOR</span>.`)" id="love">LV 1</a>
+                    <a onclick="mudar_msg(`Essa é a sua <span>VIDA</span>, melhor tomar cuidado para não acabar esvaziando...`)" id="hp">
                       <div>HP</div>
                       <div id="quadrado_vida"></div>
                       <div>20/20</div>
@@ -183,16 +182,16 @@
                   </div>
 
                   <div id="container_acoes">
-                    <a onclick="mudar_msg(a)"><img src="">
+                    <a onclick="mudar_msg(`O botão de <span>LUTAR</span>, serve para quando a conversa não acaba com a luta.`)"><img src="">
                       <div>FIGTH</div>
                     </a>
-                    <a onclick="mudar_msg(a)"><img src="">
+                    <a onclick="mudar_msg(`O botão de <span>AGIR</span>, serve para interagir com o monstro que está lutando contra você.`)"><img src="">
                       <div>ACT</div>
                     </a>
-                    <a onclick="mudar_msg(a)"><img src="">
+                    <a onclick="mudar_msg(`O botão de <span>ITEM</span>, te permite acessar as coisas que você guardou durante a jornada.`)"><img src="">
                       <div>ITEM</div>
                     </a>
-                    <a onclick="mudar_msg(a)"><img src="">
+                    <a onclick="mudar_msg(`O botão de <span>PUPAR</span>, serve para fugir de batalhas difíceis ou poupar o monstro que está lutando contra você.`)"><img src="">
                       <div>MERCY</div>
                     </a>
                   </div>
@@ -201,7 +200,17 @@
             </div>
 
             <div class="slide four">
+              <div>
 
+              </div>
+
+              <div>
+
+              </div>
+
+              <div class="proxima_fase">
+                
+              </div>
             </div>
 
           </div>
@@ -234,6 +243,12 @@
       <div class="subtitulo"><span>10</span> anos de <a href="https://undertale.com/"><img src="assets/imgs/logo_undertale.svg" alt=""></a></div>
     </div>
   </footer>
+
+  <div class="direitos">
+    <label>Todas as imagens do jogo estão disponíveis publicamente em <a href="https://undertale.wiki/">https://undertale.wiki/</a></label>
+
+    <label>Todas as músicas do jogo estão disponíveis publicamente em <a href="https://undertaleostdownload.com/">https://undertaleostdownload.com/</a></label>
+  </div>
 
   <audio id="audio_pagina" loop muted>
     <source src="assets/music/Once_Upon_a_Time.flac" type="audio/flac">

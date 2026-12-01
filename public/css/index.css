@@ -175,7 +175,7 @@
                 .wrapper {
                     display: flex;
                     flex-direction: row;
-                    width: 320vw;
+                    width: max-content;
 
                     transform: rotate(90deg) translateY(-60vh);
                     transform-origin: top left;
@@ -186,16 +186,94 @@
 
                         background-color: #0b0c10;
 
+                        .battle {
+                            height: 16rem;
+
+                            background-color: #0b0c10;
+                            border: 0.5rem solid #fffafa;
+
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+
+                            img {
+                                margin: 2rem;
+                                height: 80%;
+                            }
+                        }
+
+                        .nome {
+                            color: #ffff00;
+                        }
+
                         .caixa_texto {
                             border: #fffafa solid 0.5rem;
 
                             div {
+                                font-size: 1.5rem;
                                 margin: 0.5rem;
+                            }
+                        }
+
+                        .cenario {
+                            height: 80%;
+
+                            align-self: flex-end;
+
+                            background-color: #262626;
+                            border: 0.5rem #181818 solid;
+                            border-radius: 1rem;
+
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+
+                            img {
+                                height: 60%;
+                                margin: 1.5rem;
+                                background-color: #0b0c10;
+                                border: solid #181818 0.3rem;
+                                border-radius: 1rem;
+                            }
+
+                            .painel {
+                                height: 15%;
+                                width: 80%;
+
+                                background-color: #414141;
+                                border: 0.3rem #181818 solid;
+                                border-radius: 1rem;
+
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+
+                                gap: 10%;
+
+                                .button {
+                                    height: 1rem;
+                                    width: 1rem;
+
+                                    background-color: #dd4074;
+                                    border: solid #881d41 0.3rem;
+
+                                    border-radius: 0.3rem;
+                                }
+
+                                .barra {
+                                    height: 1rem;
+                                    width: 8rem;
+
+                                    background-color: #dd4074;
+                                    border: solid #881d41 0.3rem;
+
+                                    border-radius: 0.3rem;
+                                }
                             }
                         }
                     }
 
-                    .one {
+                    .um {
                         display: flex;
                         align-items: center;
                         justify-content: space-between;
@@ -205,7 +283,7 @@
                         }
                     }
 
-                    .two {
+                    .dois {
                         display: flex;
                         align-items: center;
                         flex-direction: column;
@@ -221,7 +299,7 @@
                         }
                     }
 
-                    .three {
+                    .tres {
                         display: flex;
                         align-items: center;
                         justify-content: flex-end;
@@ -285,7 +363,7 @@
                                         font-size: 1.25rem;
                                         text-align: center;
 
-                                        span{
+                                        span {
                                             font-weight: bold;
                                         }
                                     }
@@ -367,19 +445,25 @@
                                         text-decoration: none;
 
                                         img {
-                                            height: 100%;
+                                            height: 70%;
+
+                                            margin-left: 0.5rem;
+                                            margin-right: 0.5rem;
                                         }
 
                                         div {
                                             font-family: 'mercy';
                                             font-size: 1.25rem;
+
+                                            margin-left: 0.5rem;
+                                            margin-right: 0.5rem;
                                         }
 
                                         display: flex;
-                                        justify-content: space-between;
+                                        justify-content: space-around;
                                         align-items: center;
 
-                                        width: 15%;
+                                        width: auto;
 
                                         border: #c18326 solid 0.2rem;
                                     }
@@ -393,8 +477,606 @@
                         }
                     }
 
-                    .four {
-                        
+                    .quatro {
+                        display: flex;
+                        justify-content: flex-end;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 40%;
+                            height: fit-content;
+                        }
+
+                        .container_imagem {
+                            width: 7%;
+
+                            margin-left: 10rem;
+                            margin-right: 10rem;
+
+                            align-self: flex-end;
+
+                            img {
+                                width: 100%;
+                            }
+                        }
+                    }
+
+                    .cinco {
+                        display: flex;
+                        justify-content: space-around;
+                        align-items: center;
+
+                        background: linear-gradient(to right, #0b0c10, #130113);
+
+                        .bem_vindo {
+                            display: flex;
+                            flex-direction: column;
+                            align-self: flex-end;
+
+                            gap: 3rem;
+
+                            .caixa_texto {
+                                width: fit-content;
+
+                                div {
+                                    font-size: 2rem;
+
+                                    span {
+                                        font-size: 1.5rem;
+                                        font-family: 'mercy';
+                                    }
+                                }
+                            }
+
+                            .monstro {
+                                width: 100%;
+                                display: flex;
+                                justify-content: center;
+
+                                img {
+                                    height: 8rem;
+                                }
+                            }
+                        }
+                    }
+
+                    .seis {
+                        width: 160vw;
+
+                        background-color: #130113;
+
+                        display: flex;
+                        justify-content: space-around;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 15%;
+                        }
+
+                        .container_toriel {
+                            height: 85%;
+
+                            width: fit-content;
+
+                            display: flex;
+                            justify-content: space-between;
+                            flex-direction: column;
+
+                            .caixa_texto {
+                                width: fit-content;
+                            }
+                        }
+                    }
+
+                    .sete {
+                        background: linear-gradient(to left, #0b0c10, #130113);
+
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+
+                        .container_save {
+                            width: 80%;
+                            height: 80%;
+
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            flex-direction: column;
+
+                            .caixa_texto {
+                                img {
+                                    height: 1rem;
+                                    margin: 0;
+                                }
+                            }
+
+                            img {
+                                height: 5rem;
+                            }
+                        }
+                    }
+
+                    .oito {
+                        display: flex;
+                        justify-content: space-around;
+                        align-items: center;
+
+                        background: linear-gradient(to right, #0b0c10, #141d21);
+
+                        .bem_vindo {
+                            display: flex;
+                            flex-direction: column;
+                            align-self: flex-end;
+
+                            gap: 3rem;
+
+                            .caixa_texto {
+                                width: fit-content;
+
+                                div {
+                                    font-size: 2rem;
+
+                                    span {
+                                        font-size: 1.5rem;
+                                        font-family: 'mercy';
+                                    }
+                                }
+                            }
+
+                            .monstro {
+                                width: 100%;
+                                display: flex;
+                                justify-content: center;
+
+                                img {
+                                    height: 8rem;
+                                }
+                            }
+                        }
+                    }
+
+                    .nove {
+                        background-color: #141d21;
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 25%;
+                        }
+
+                        img {
+                            align-self: flex-end;
+                            height: 10rem;
+                        }
+                    }
+
+                    .dez {
+                        background-color: #141d21;
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 25%;
+                        }
+
+                        img {
+                            align-self: flex-end;
+                            height: 16rem;
+                        }
+                    }
+
+                    .onze {
+                        background-color: #141d21;
+
+                        display: flex;
+                        justify-content: space-around;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 30%;
+                        }
+                    }
+
+                    .doze {
+                        background: linear-gradient(to left, #0b0c10, #141d21);
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 40%;
+                        }
+                    }
+
+                    .treze {
+                        display: flex;
+                        justify-content: space-around;
+                        align-items: center;
+
+                        background: linear-gradient(to right, #0b0c10, #100c22);
+
+                        .bem_vindo {
+                            display: flex;
+                            flex-direction: column;
+                            align-self: flex-end;
+
+                            gap: 3rem;
+
+                            .caixa_texto {
+                                width: fit-content;
+
+                                div {
+                                    font-size: 2rem;
+
+                                    span {
+                                        font-size: 1.5rem;
+                                        font-family: 'mercy';
+                                    }
+                                }
+                            }
+
+                            .monstro {
+                                width: 100%;
+                                display: flex;
+                                justify-content: center;
+
+                                img {
+                                    height: 8rem;
+                                }
+                            }
+                        }
+                    }
+
+                    .quatorze {
+                        background-color: #100c22;
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 25%;
+                        }
+
+                        img {
+                            align-self: flex-end;
+                            height: 10rem;
+                        }
+                    }
+
+                    .quinze {
+                        background-color: #100c22;
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 25%;
+                        }
+
+                        img {
+                            align-self: flex-end;
+                            height: 16rem;
+                        }
+                    }
+
+                    .dezesseis {
+                        background-color: #100c22;
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 30%;
+                        }
+
+                        img {
+                            align-self: flex-end;
+                            height: 16rem;
+                        }
+                    }
+
+                    .dezessete {
+                        background: linear-gradient(to left, #0b0c10, #100c22);
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        img {
+                            align-self: flex-end;
+                            height: 16rem;
+                        }
+
+                        .caixa_texto {
+                            width: 40%;
+                        }
+                    }
+
+                    .dezoito {
+                        display: flex;
+                        justify-content: space-around;
+                        align-items: center;
+
+                        background: linear-gradient(to right, #0b0c10, #250f00);
+
+                        .bem_vindo {
+                            display: flex;
+                            flex-direction: column;
+                            align-self: flex-end;
+
+                            gap: 3rem;
+
+                            .caixa_texto {
+                                width: fit-content;
+
+                                div {
+                                    font-size: 2rem;
+
+                                    span {
+                                        font-size: 1.5rem;
+                                        font-family: 'mercy';
+                                    }
+                                }
+                            }
+
+                            .monstro {
+                                width: 100%;
+                                display: flex;
+                                justify-content: center;
+
+                                img {
+                                    height: 8rem;
+                                }
+                            }
+                        }
+                    }
+
+                    .dezenove {
+                        background-color: #250f00;
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 25%;
+                        }
+
+                        img {
+                            align-self: flex-end;
+                            height: 10rem;
+                        }
+                    }
+
+                    .vinte {
+                        background-color: #250f00;
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 25%;
+                        }
+
+                        img {
+                            align-self: flex-end;
+                            height: 13rem;
+                        }
+                    }
+
+                    .vinte_um {
+                        background-color: #250f00;
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 30%;
+                        }
+
+                        img {
+                            align-self: flex-end;
+                            height: 16rem;
+                        }
+                    }
+
+                    .vinte_dois {
+                        background: linear-gradient(to left, #0b0c10, #250f00);
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 40%;
+                        }
+                    }
+
+                    .vinte_tres {
+                        display: flex;
+                        justify-content: space-around;
+                        align-items: center;
+
+                        background: linear-gradient(to right, #0b0c10, #353100);
+
+                        .bem_vindo {
+                            display: flex;
+                            flex-direction: column;
+                            align-self: flex-end;
+
+                            gap: 3rem;
+
+                            .caixa_texto {
+                                width: fit-content;
+
+                                div {
+                                    font-size: 2rem;
+
+                                    span {
+                                        font-size: 1.5rem;
+                                        font-family: 'mercy';
+                                    }
+                                }
+                            }
+
+                            .monstro {
+                                width: 100%;
+                                display: flex;
+                                justify-content: center;
+
+                                img {
+                                    height: 8rem;
+                                }
+                            }
+                        }
+                    }
+
+                    .vinte_quatro {
+                        background-color: #353100;
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 25%;
+                        }
+
+                        img {
+                            align-self: flex-end;
+                            height: 10rem;
+                        }
+                    }
+
+                    .vinte_cinco {
+                        background-color: #353100;
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 25%;
+                        }
+
+                        img {
+                            align-self: flex-end;
+                            height: 16rem;
+                        }
+                    }
+
+                    .vinte_seis {
+                        background-color: #353100;
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 30%;
+                        }
+                    }
+
+                    .vinte_sete {
+                        background: linear-gradient(to left, #0b0c10, #353100);
+
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+                        .caixa_texto {
+                            width: 30%;
+                        }
+                    }
+
+                    .vinte_oito {
+                        display: flex;
+                        justify-content: space-around;
+                        align-items: center;
+
+                        background: linear-gradient(to right, #0b0c10, #3e3e3e);
+
+                        .bem_vindo {
+                            display: flex;
+                            flex-direction: column;
+                            align-self: flex-end;
+
+                            gap: 3rem;
+
+                            .caixa_texto {
+                                width: fit-content;
+
+                                div {
+                                    font-size: 2rem;
+
+                                    span {
+                                        font-size: 1.5rem;
+                                        font-family: 'mercy';
+                                    }
+                                }
+                            }
+
+                            .monstro {
+                                width: 100%;
+                                display: flex;
+                                justify-content: center;
+
+                                img {
+                                    height: 8rem;
+                                }
+                            }
+                        }
+
+                        .caixa_texto {
+                            width: 30%;
+                        }
+                    }
+
+                    .vinte_nove {
+                        background-color: #3e3e3e;
+
+                        display: flex;
+                        justify-content: space-around;
+                        align-items: center;
+
+                        div {
+                            height: 70%;
+                            width: 25%;
+
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+
+                            background-color: #0b0c10;
+                            border: #fffafa solid 0.5rem;
+
+                            img {
+                                height: 70%;
+                            }
+                        }
+                    }
+
+                    .trinta {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+
+                        background-color: #3e3e3e;
+
+                        .caixa_texto {
+                            width: 30%;
+                        }
                     }
                 }
             }
@@ -402,6 +1084,10 @@
 
         #container_gameplay:focus-within {
             border-style: outset;
+        }
+
+    .gancho{
+        
         }
     }
 

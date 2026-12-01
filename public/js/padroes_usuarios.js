@@ -25,6 +25,19 @@ function trocar_alma() {
     }
 }
 
+function desmutar_musica() {
+    let audio = document.getElementById("audio_pagina")
+
+    if (audio.muted) {
+        audio.muted = false
+        audio.play()
+        link_audio.innerHTML = '<img src="../assets/imgs/alto_falante_com_som.svg" alt="">'
+    } else {
+        audio.muted = true
+        link_audio.innerHTML = '<img src="../assets/imgs/alto_falante_sem_som.svg" alt="">'
+    }
+}
+
 function verificar_resultado() {
     fetch(`/resultados/resultado/${sessionStorage.ID_USUARIO}`, { method: "GET", headers: { "Content-Type": "application/json" } }).then(function (response) {
         if (response.ok) {

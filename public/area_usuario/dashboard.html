@@ -56,6 +56,9 @@
         <main>
             <div id="locate">
                 <label>PAPO DO SUBSOLO / DASHBOARD</label>
+                <a id="link_audio" onclick="desmutar_musica()">
+                    <img src="../assets/imgs/alto_falante_sem_som.svg">
+                </a>
             </div>
 
             <div id="container_kpis">
@@ -162,6 +165,9 @@
         </div>
     </dialog>
 
+    <audio id="audio_pagina" loop muted>
+        <source src="../assets/music/Home.flac" type="audio/flac">
+    </audio>
 </body>
 
 <script src="../js/sessao.js"></script>

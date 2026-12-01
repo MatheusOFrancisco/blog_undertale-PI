@@ -162,13 +162,7 @@
                         flex-direction: column;
                         justify-content: space-between;
 
-                        .vermelho {
-                            color: red;
-                        }
-
-                        .verde {
-                            color: green;
-                        }
+                        color: #fffafa;
                     }
                 }
             }

@@ -98,17 +98,17 @@
 
           <div class="verificar_senha" id="verificar_senha">
             <div id="coracoes">
-              <div id="img_tamanho"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
-              <div id="img_tipos_letras"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
-              <div id="img_numero"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
-              <div id="img_caractere"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+              <div id="img_1"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+              <div id="img_2"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+              <div id="img_3"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+              <div id="img_4"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
             </div>
 
             <div id="textos_senha">
-              <label class="vermelho" id="tamanho">Minimo 8 digitos</label>
-              <label class="vermelho" id="tipos_letras">Letras maiúsculas e minúsculas.</label>
-              <label class="vermelho" id="numero">Um numero. (0 a 9)</label>
-              <label class="vermelho" id="caractere">Um caractere especial.<br>(Ex: ".", "!", "_")</label>
+              <label id="tamanho">Minimo 8 digitos</label>
+              <label id="tipos_letras">Letras maiúsculas e minúsculas.</label>
+              <label id="numero">Um numero. (0 a 9)</label>
+              <label id="caractere">Um caractere especial.<br>(Ex: ".", "!", "_")</label>
             </div>
           </div>
 
@@ -149,9 +149,11 @@
   <!--footer fim-->
 
   <div class="direitos">
-    <label>Todas as imagens do jogo estão disponíveis publicamente em <a href="https://undertale.wiki/">https://undertale.wiki/</a></label>
+    <label>Todas as imagens do jogo estão disponíveis publicamente em <a
+        href="https://undertale.wiki/">https://undertale.wiki/</a></label>
 
-    <label>Todas as músicas do jogo estão disponíveis publicamente em <a href="https://undertaleostdownload.com/">https://undertaleostdownload.com/</a></label>
+    <label>Todas as músicas do jogo estão disponíveis publicamente em <a
+        href="https://undertaleostdownload.com/">https://undertaleostdownload.com/</a></label>
   </div>
 
   <audio id="audio_pagina" loop muted>
@@ -259,44 +261,61 @@
       let pontos = 0
 
       if (tem_tamanho == true) {
-        tamanho.className = "verde"
-        img_tamanho.innerHTML = `<img class="coracao" src="assets/imgs/coracao_cheio.svg" alt="">`
         pontos++
-      } else {
-        tamanho.className = "vermelho"
-        img_tamanho.innerHTML = `<img class="coracao" src="assets/imgs/coracao_vazio.svg" alt="">`
       }
 
       if (tem_minuscula == true && tem_maiuscula == true) {
-        tipos_letras.className = "verde"
-        img_tipos_letras.innerHTML = `<img class="coracao" src="assets/imgs/coracao_cheio.svg" alt="">`
         pontos++
-      } else {
-        tipos_letras.className = "vermelho"
-        img_tipos_letras.innerHTML = `<img class="coracao" src="assets/imgs/coracao_vazio.svg" alt="">`
       }
 
       if (tem_numero == true) {
-        numero.className = "verde"
-        img_numero.innerHTML = `<img class="coracao" src="assets/imgs/coracao_cheio.svg" alt="">`
         pontos++
-      } else {
-        numero.className = "vermelho"
-        img_numero.innerHTML = `<img class="coracao" src="assets/imgs/coracao_vazio.svg" alt="">`
       }
 
       if (tem_simbolo == true) {
-        caractere.className = "verde"
-        img_caractere.innerHTML = `<img class="coracao" src="assets/imgs/coracao_cheio.svg" alt="">`
         pontos++
-      } else {
-        caractere.className = "vermelho"
-        img_caractere.innerHTML = `<img class="coracao" src="assets/imgs/coracao_vazio.svg" alt="">`
       }
 
       if (pontos == 4) {
         senha_valida = true
+
+        coracoes.innerHTML = `
+            <div id="img_1"><img class="coracao" src="assets/imgs/coracao_cheio.svg" alt=""></div>
+            <div id="img_2"><img class="coracao" src="assets/imgs/coracao_cheio.svg" alt=""></div>
+            <div id="img_3"><img class="coracao" src="assets/imgs/coracao_cheio.svg" alt=""></div>
+            <div id="img_4"><img class="coracao" src="assets/imgs/coracao_cheio.svg" alt=""></div>
+          `
       } else {
+        if (pontos == 3) {
+          coracoes.innerHTML = `
+            <div id="img_1"><img class="coracao" src="assets/imgs/coracao_cheio.svg" alt=""></div>
+            <div id="img_2"><img class="coracao" src="assets/imgs/coracao_cheio.svg" alt=""></div>
+            <div id="img_3"><img class="coracao" src="assets/imgs/coracao_cheio.svg" alt=""></div>
+            <div id="img_4"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+          `
+        } else if (pontos == 2) {
+          coracoes.innerHTML = `
+            <div id="img_1"><img class="coracao" src="assets/imgs/coracao_cheio.svg" alt=""></div>
+            <div id="img_2"><img class="coracao" src="assets/imgs/coracao_cheio.svg" alt=""></div>
+            <div id="img_3"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+            <div id="img_4"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+          `
+        } else if (pontos == 1) {
+          coracoes.innerHTML = `
+            <div id="img_1"><img class="coracao" src="assets/imgs/coracao_cheio.svg" alt=""></div>
+            <div id="img_2"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+            <div id="img_3"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+            <div id="img_4"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+          `
+        } else {
+          coracoes.innerHTML = `
+            <div id="img_1"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+            <div id="img_2"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+            <div id="img_3"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+            <div id="img_4"><img class="coracao" src="assets/imgs/coracao_vazio.svg" alt=""></div>
+          `
+        }
+
         senha_valida = false
       }
     }

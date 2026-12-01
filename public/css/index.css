@@ -151,6 +151,8 @@
             width: 80vw;
             height: 60vh;
 
+            box-shadow: 0.8rem 0.8rem 0 #0b0c10;
+
             position: relative;
 
             border: 1rem #fffafa solid;
@@ -1086,12 +1088,143 @@
             border-style: outset;
         }
 
-    .gancho{
-        
-        }
-    }
+        #section_gancho {
+            display: flex;
+            justify-content: center;
+            align-items: center;
 
-    #espaco_em_branco {
-        height: 20vh;
+            height: 100vh;
+            
+            .gancho {
+                width: 50vw;
+                height: 90vh;
+
+                background-color: #0b0c10;
+                border: #fffafa solid 0.5rem;
+
+                box-shadow: 0.8rem 0.8rem 0 #0b0c10;
+                transform: rotate(-1deg);
+
+                transition: transform 0.3s ease;
+
+                .convite_topo {
+                    background-color: #ffff00;
+
+                    height: 7%;
+
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+
+                    gap: 1rem;
+
+                    img {
+                        height: 1.25rem;
+                    }
+
+                    label {
+                        font-family: 'monster';
+                        font-size: 1.25rem;
+                        color: #0b0c10;
+                    }
+                }
+
+                .container_corpo {
+                    height: 93%;
+
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+
+                    .convite_corpo {
+                        height: 90%;
+                        width: 90%;
+
+                        border: #c18326 dashed 0.2rem;
+
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-around;
+                        align-items: center;
+
+                        .convite_titulo {
+                            font-size: 2rem;
+                            font-weight: bolder;
+                            color: #ffff00;
+                            text-align: center;
+                        }
+
+                        div {
+                            width: 80%;
+                            font-size: 1rem;
+                            color: #fffafa;
+                            text-align: center;
+                        }
+
+                        .convite_divisoria {
+                            width: 60%;
+
+                            border-top: #c18326 solid 0.2rem;
+                        }
+
+                        .destaque {
+                            font-weight: bolder;
+                            color: #ffff00;
+                        }
+
+                        a {
+                            width: 15rem;
+                            height: 3rem;
+
+                            font-family: 'mercy';
+                            font-size: 1rem;
+                            color: #0b0c10;
+                            text-decoration: none;
+
+                            display: flex;
+                            justify-content: space-around;
+                            align-items: center;
+
+                            background-color: #c18326;
+                            border: #c18326 solid 0.2rem;
+                            border-radius: 0.3rem;
+
+                            img{
+                                height: 1rem;
+                                display: none;
+                            }
+
+                            transition: 0.3s ease;
+                        }
+
+                        a:hover {
+                            background-color: #ffff00;
+                            border: #ffff00 solid 0.2rem;
+
+                            img{
+                                display: flex !important;
+                            }
+                        }
+
+                        .convite_rodape {
+                            font-family: 'monster';
+                            font-size: 1.25rem;
+                            color: #c18326;
+                        }
+                    }
+
+                }
+            }
+
+            .gancho:hover {
+                transform: rotate(0deg);
+            }
+        }
+
+
     }
 }

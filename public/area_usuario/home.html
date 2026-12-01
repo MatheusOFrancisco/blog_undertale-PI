@@ -10,7 +10,7 @@
     <link rel="icon" type="image/svg" href="../assets/imgs/determinacao.svg">
 </head>
 
-<body onload="validarSessao(), verificar_resultado(), capturar_curiosidade()">
+<body onload="validarSessao(), capturar_curiosidade(), verificar_resultado()">
     <section id="barra_lateral">
         <div id="cima">
             <nav>
@@ -166,16 +166,38 @@
 <script src="../js/sessao.js"></script>
 <script src="../js/padroes_usuarios.js"></script>
 <script>
-    nome_usuario.innerHTML = sessionStorage.NOME_USUARIO
+    function verificar_resultado() {
+        fetch(`/resultados/resultado/${sessionStorage.ID_USUARIO}`, { method: "GET", headers: { "Content-Type": "application/json" } }).then(function (response) {
+            if (response.ok) {
+                response.json().then(function (resposta) {
+                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                    resposta.reverse();
 
-    if (sessionStorage.POSSUI_RESULTADO != "Não") {
-        txt_titulo.innerHTML = `Ainda não viu o resultado do seu Quiz?`
-        txt_button.innerHTML = `Ver Dashboard →`
-        txt_descricao.innerHTML = `Veja as informações do seu resultado detalhados em gráficos!`
-        link_button.innerHTML = `<a href="dashboard.html">
+                    if (resposta.length > 0) {
+                        sessionStorage.POSSUI_RESULTADO = JSON.stringify(resposta[0].id)
+
+                        txt_titulo.innerHTML = `Ainda não viu o resultado do seu Quiz?`
+                        txt_button.innerHTML = `Ver Dashboard →`
+                        txt_descricao.innerHTML = `Veja as informações do seu resultado detalhados em gráficos!`
+                        link_button.innerHTML = `<a href="dashboard.html">
                                 <div id="txt_button">Descobrir mais →</div>
                                 </a>`
+                    } else {
+                        sessionStorage.POSSUI_RESULTADO = "Não"
+
+                    }
+
+                });
+            } else {
+                console.error('Nenhum dado encontrado ou erro na API');
+            }
+        })
+            .catch(function (error) {
+                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+            });
     }
+
+    nome_usuario.innerHTML = sessionStorage.NOME_USUARIO
 
     function capturar_curiosidade(res) {
         fetch(`/curiosidades/curiosidade/1`, { method: "GET", headers: { "Content-Type": "application/json" } }).then(function (response) {

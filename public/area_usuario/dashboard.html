@@ -11,7 +11,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
-<body onload="validarSessao(), verificar_resultado(), validar_dash()">
+<body onload="validarSessao(), verificar_resultado()">
     <section id="barra_lateral">
         <div id="cima">
             <nav>
@@ -173,6 +173,29 @@
 <script src="../js/sessao.js"></script>
 <script src="../js/padroes_usuarios.js"></script>
 <script>
+    function verificar_resultado() {
+        fetch(`/resultados/resultado/${sessionStorage.ID_USUARIO}`, { method: "GET", headers: { "Content-Type": "application/json" } }).then(function (response) {
+            if (response.ok) {
+                response.json().then(function (resposta) {
+                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                    resposta.reverse();
+
+                    if (resposta.length > 0) {
+                        sessionStorage.POSSUI_RESULTADO = JSON.stringify(resposta[0].id)
+                    } else {
+                        sessionStorage.POSSUI_RESULTADO = "Não"
+                    }
+
+                    validar_dash()
+                });
+            } else {
+                console.error('Nenhum dado encontrado ou erro na API');
+            }
+        })
+            .catch(function (error) {
+                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+            });
+    }
 
     let dicionario_infos = {}
     let dicionario_posis = {}
@@ -539,7 +562,7 @@
             });
     }
 
-    function validar_dash() {
+    async function validar_dash() {
         if (sessionStorage.POSSUI_RESULTADO == "Não") {
             alerta_quiz.showModal()
         } else {

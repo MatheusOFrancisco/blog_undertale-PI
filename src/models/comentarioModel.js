@@ -6,7 +6,7 @@ function buscarComentarioRecente() {
         FROM comentario AS c
         JOIN usuario AS u
         ON c.pk_usuario = u.id
-        ORDER BY dt_postagem;
+        ORDER BY c.dt_postagem;
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -20,7 +20,7 @@ function buscarComentarioUsuario(id) {
         JOIN usuario AS u
         ON c.pk_usuario = u.id
         WHERE u.id = ${id}
-        ORDER BY dt_postagem DESC;
+        ORDER BY c.dt_postagem DESC;
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -33,7 +33,7 @@ function buscarComentarioAntigo() {
         FROM comentario AS c
         JOIN usuario AS u
         ON c.pk_usuario = u.id
-        ORDER BY dt_postagem;
+        ORDER BY c.dt_postagem;
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
